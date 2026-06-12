@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Agentation } from "agentation";
 import { DeviceFrame } from "@/components/DeviceFrame";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full bg-surface-fill">
         <DeviceFrame>{children}</DeviceFrame>
+        {process.env.NODE_ENV === "development" && <Agentation />}
       </body>
     </html>
   );
