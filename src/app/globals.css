@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Pip Design System tokens — derived from docs/DESIGN.md.
+ * Color names are semantic so utilities read as bg-canvas / text-standard /
+ * border-default / bg-child / bg-buddy etc. Spacing intentionally uses
+ * Tailwind's default 4px scale (matches Pip's 4/8/12/16/20/24/32/48) — we do
+ * NOT redefine t-shirt --spacing-* names to avoid width-utility collisions.
+ */
+@theme {
+  --color-canvas: #ffffff;
+  --color-base: #1e1e1e;
+  --color-pip-yellow: #fee500;
+  --color-pip-yellow-accent: #fae100;
+
+  --color-surface-elevated: #f8f8f8;
+  --color-surface-fill: #f0f0f0;
+  --color-border-default: #e5e5e5;
+
+  --color-text-primary: #222222;
+  --color-text-standard: #333333;
+  --color-text-secondary: #666666;
+  --color-text-muted: #808080;
+  --color-text-light: #999999;
+  --color-text-lightest: #bbbbbb;
+
+  --color-error: #e02000;
+  --color-success: #47b881;
+  --color-link: #2196f3;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Noto Sans KR", Roboto, sans-serif;
+  --font-display: "Gowun Dodum", "Pretendard Variable", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-text-standard);
+  font-family: var(--font-sans);
+}
+
+/* Dialogue bubble signature motion: gentle spring scale (0.95 → 1.0). */
+@keyframes pip-bubble-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bubble-in {
+  animation: pip-bubble-in 300ms cubic-bezier(0.2, 0.6, 0.25, 1);
+  transform-origin: bottom;
+}
+
+/* Typing indicator dots. */
+@keyframes pip-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.animate-typing-dot {
+  animation: pip-typing 1.2s infinite ease-in-out;
+}
+
+/* Single sparse yellow accent: bound the forward CTA's gentle reveal. */
+@keyframes pip-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: pip-fade-up 250ms cubic-bezier(0.2, 0.6, 0.25, 1);
+}
+
+/* Calm by default for motion-sensitive children. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-bubble-in,
+  .animate-fade-up {
+    animation: pip-bubble-in 100ms ease-out;
+  }
+  .animate-typing-dot {
+    animation: none;
+    opacity: 0.5;
+  }
 }
