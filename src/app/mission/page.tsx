@@ -8,7 +8,7 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
  */
 export default function MissionPage() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[30rem] flex-col items-center justify-center gap-4 px-6 text-center">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center">
       <span className="rounded-full bg-surface-fill px-3 py-1 text-xs text-text-light">
         S004 · 미션 제안
       </span>

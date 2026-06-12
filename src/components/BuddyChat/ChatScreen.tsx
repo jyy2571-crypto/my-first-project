@@ -70,7 +70,7 @@ export function ChatScreen() {
   const answered = phase === "answered";
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[30rem] flex-col">
+    <div className="flex h-full w-full flex-col">
       {/* Buddy header */}
       <header className="flex items-center gap-2 border-b border-border-default px-4 py-3">
         <BuddyAvatar size={32} />

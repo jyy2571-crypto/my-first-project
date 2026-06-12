@@ -7,7 +7,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
  */
 export default function Home() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[30rem] flex-col items-center justify-center gap-5 px-6 text-center">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-6 text-center">
       <p className="font-display text-2xl text-text-primary">
         막막한 순간, 딱 5분을 같이.
       </p>

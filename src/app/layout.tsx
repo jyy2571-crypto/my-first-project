@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { DeviceFrame } from "@/components/DeviceFrame";
 
 export const metadata: Metadata = {
   title: "Pip — 막막한 순간, 딱 5분을 같이",
@@ -33,7 +34,9 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full bg-surface-fill">
+        <DeviceFrame>{children}</DeviceFrame>
+      </body>
     </html>
   );
 }
