@@ -73,7 +73,7 @@ export function ChatScreen() {
     <div className="flex h-full w-full flex-col">
       {/* Buddy header */}
       <header className="flex items-center gap-2 border-b border-border-default px-4 py-3">
-        <BuddyAvatar size={32} />
+        <BuddyAvatar size={40} />
         <span className="font-display text-base text-text-primary">Pip</span>
       </header>
 

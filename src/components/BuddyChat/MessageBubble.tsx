@@ -24,7 +24,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
         isChild ? "flex-row-reverse" : "flex-row"
       }`}
     >
-      {!isChild && <BuddyAvatar size={36} />}
+      {!isChild && <BuddyAvatar size={48} />}
       <div
         className={[
           "max-w-[78%] px-3 py-2 text-sm leading-relaxed",
